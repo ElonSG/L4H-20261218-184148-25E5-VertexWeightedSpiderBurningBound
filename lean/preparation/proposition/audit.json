@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Cycles, disconnected acyclic graphs, loops, and multiple edges fall outside the stated graph domain.",
+      "clause": "finite-simple-tree",
+      "conclusion": "The promised schedule concerns the very tree supplied to the universal quantifier.",
+      "definitions": "SimpleGraph supplies symmetric and irreflexive adjacency, and IsTree supplies connectedness and acyclicity.",
+      "dependencies": "This interpretation uses Mathlib SimpleGraph and IsTree and the finite vertex enumeration from Fintype.",
+      "hypotheses": "The tree condition is an implication premise. The separate hub premise guarantees a nonempty vertex set.",
+      "nonvacuity": "The four-vertex star gives a finite simple connected acyclic graph that also satisfies the hub premise.",
+      "quantifiers": "The statement ranges over each finite vertex type and every simple graph on that type before applying the tree premise.",
+      "scope_and_credit": "Section 5 of Abdoli Masinan and coauthors explicitly asks about trees in its definition of a spider.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A path has zero qualifying vertices. A tree with two qualifying vertices also fails the premise.",
+      "clause": "unique-hub",
+      "conclusion": "The schedule applies to every tree with exactly one qualifying hub, including hubs of degree above three.",
+      "definitions": "The natural cardinality of the finite neighbor set is the degree of a vertex in a simple graph.",
+      "dependencies": "The degree comparison uses Set.ncard on a set inside the finite vertex type and the ordinary natural-number order.",
+      "hypotheses": "The unique-hub premise applies together with the tree premise, which rules out rings among the arms.",
+      "nonvacuity": "A star with three leaves has exactly one qualifying vertex, and stars with more leaves also qualify.",
+      "quantifiers": "The unique-existence binder requires one qualifying hub and forces every other qualifying vertex to equal it.",
+      "scope_and_credit": "Abdoli Masinan and coauthors specify exactly one hub. Yu reports at least four in each of his counterexamples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Delay one is included. The strict positivity condition excludes delay zero and forces each transmission to follow activation.",
+      "clause": "positive-delays",
+      "conclusion": "The chosen schedule may depend on the entire assignment, and its deadline uses the largest delay in that assignment.",
+      "definitions": "The natural numbers strictly above zero represent the positive integers in the original delay definition.",
+      "dependencies": "The calendar's recurrence uses natural round arithmetic and the delay at the sending vertex of each adjacency step.",
+      "hypotheses": "Every vertex has its own positive delay, and the target permits arbitrary differences among vertex delays.",
+      "nonvacuity": "Assigning delay two at the center of the four-vertex star and delay one at its leaves satisfies the hypothesis.",
+      "quantifiers": "The weight function ranges over all natural-valued vertex assignments, with strict positivity imposed at every vertex.",
+      "scope_and_credit": "Section 2 and Definition 2.1 give the positive-integer weight domain used by the original Section 5 question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Orders below four cannot contain a vertex of degree three. Each natural order at least four admits a star.",
+      "clause": "all-orders",
+      "conclusion": "One calendar may be chosen separately for each admissible tree and weight assignment at every admissible order.",
+      "definitions": "The order is the cardinality of the finite vertex type, which counts each vertex of the given tree once.",
+      "dependencies": "Fintype.card obtains the graph order directly from its vertex type. The proposition adds no asymptotic condition.",
+      "hypotheses": "The tree and hub premises are the structural restrictions, with positivity as the sole restriction on weights.",
+      "nonvacuity": "For any n at least four, the star with n minus one leaves witnesses that the corresponding order occurs.",
+      "quantifiers": "The finite vertex type, tree, and delay assignment all precede the existential schedule in the quantifier order.",
+      "scope_and_credit": "The question asks about every vertex-weighted spider. The constant-weight reduction in the preceding discussion supplies context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex reached in round t plus one can also be selected in that round if it was inactive through round t.",
+      "clause": "legal-selection",
+      "conclusion": "The schedule witness must satisfy this legality condition in addition to activating every vertex by the deadline.",
+      "definitions": "An option-valued calendar has one entry per natural index, either a single selected vertex or an empty round.",
+      "dependencies": "Legality relies on Calendar for optional selections and on ActiveBy for cumulative activation of the same graph.",
+      "hypotheses": "Selecting at index t uses round t plus one and requires inactivity through round t, immediately before that round.",
+      "nonvacuity": "An empty calendar is legal, and selecting the center at index zero followed by empty entries is legal as well.",
+      "quantifiers": "The implication checks every round index and every vertex whenever that vertex is selected by the calendar.",
+      "scope_and_credit": "Definition 2.1 supplies the start-of-round rule, concurrent transmission, and the option to leave a round empty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Round zero has no activation derivation. A vertex with delay one can first send in the round after its own activation.",
+      "clause": "activation",
+      "conclusion": "If the sender first activated at s at or before t, its actual send at s plus its delay is at or before the encoded deadline.",
+      "definitions": "Each rule concludes activation through a round, so enlarging its final round bound preserves activation.",
+      "dependencies": "Soundness follows by induction on activation derivations. Completeness follows by induction on the first activation rounds.",
+      "hypotheses": "The source must be scheduled by the round in question. Transmission requires an active neighbor and the sender's positive delay.",
+      "nonvacuity": "Igniting a center with delay two in round one activates all its leaves by round three, even without later sources.",
+      "quantifiers": "The activation rules apply at any round and to any adjacent sender and receiver, using entries of the given calendar.",
+      "scope_and_credit": "The resistance countdown in Definition 2.1 yields the same cumulative activation relation and fixes the send time at first activation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex first activated exactly at the deadline counts. Its scheduled transmission may occur after that round.",
+      "clause": "completion",
+      "conclusion": "A legal calendar complete by r gives a minimum completion round at most r. A witness for the minimum gives the converse.",
+      "definitions": "Completion means cumulative activation of every vertex by the specified round, including vertices that still have resistance.",
+      "dependencies": "The equivalence with the minimum uses a nonempty set of completion rounds and well-ordering of the natural numbers.",
+      "hypotheses": "The existential schedule must meet both the legality and completion predicates for the given graph and delay assignment.",
+      "nonvacuity": "Selecting one remaining inactive vertex each round gives a legal completion within the number of vertices.",
+      "quantifiers": "The completion predicate ranges over all vertices and evaluates each against the same calendar and round.",
+      "scope_and_credit": "Definition 2.1 defines weighted burning number by the first full activation, which is the quantity used in Section 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For order four and largest delay two the deadline is three. For order four and largest delay one it is two.",
+      "clause": "rounded-deadline",
+      "conclusion": "Nat.ceil takes the least natural number at least the real square root, and the schedule may finish at that round.",
+      "definitions": "Fintype.card counts vertices and Finset.univ.sup w takes the largest delay. Their real product goes under the square root.",
+      "dependencies": "The expression uses Mathlib Real.sqrt and Nat.ceil, with finite natural suprema and casts to the real numbers.",
+      "hypotheses": "The hub supplies nonemptiness for the finite maximum, and all delays are positive, so the order-delay product is positive.",
+      "nonvacuity": "Unit delays recover the ordinary deadline. If the maximum is at least the order, one-source-per-round completion suffices.",
+      "quantifiers": "For each admissible instance, the required completion round is computed from its own order and maximum vertex delay.",
+      "scope_and_credit": "The exact ceiling is in the last question of S5.p1.1. Yu refers back to that question in S5.p3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ba88d6631d2549abf641c890b649d8a5b2958ce27f19a921da447f6ee82d4fa0",
+  "repository": "lean4human/L4H-20261218-184148-25E5-VertexWeightedSpiderBurningBound",
+  "reviewer_operation": "site-review-5E3CaoEGK7yXUVS7vVYUMnhgDUKBYsYKDzb1p_7FCVk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final question and spider definition in S5.p1.1 fix the graph domain, the universal scope, and the exact bound. Section 2 and Definition 2.1 fix the weight domain, optional source choice, concurrent first-activation dynamics, and completion minimum. The eight clauses cover each of those components. The frozen README supplies each literal excerpt. Its wording was checked against the versioned original and the Lean definitions. Yu's S5.p3 identifies the same question as open in his paper and explains the scope of his counterexamples.",
+  "source_digest": "55e212eebd0883c92e5ab52ec90e01cbeecfce004481f6a5370faad542108afa",
+  "target_id": "proposition"
+}
