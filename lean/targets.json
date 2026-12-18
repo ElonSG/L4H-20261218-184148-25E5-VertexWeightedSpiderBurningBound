@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-184148-25E5-VertexWeightedSpiderBurningBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e1d4b9731f582e2b02e2995de956275a056abc9f0665e3c9823188c715b5bdcc",
+      "source": {
+        "revision": "f9750f5c921d4c8e90d0f229b7dd117b3ccca19c",
+        "path": "README.md",
+        "sha256": "b14cb5f01809dc5212e5b8b3e199d85771087ec4e0b647d7d79cc143125b5f5f",
+        "authors": [
+          "Ali Abdoli Masinan",
+          "Ayda Ataiy",
+          "Hourieh Mehrabiun",
+          "Mohammad Reza Rahmani"
+        ],
+        "locator": "Section 5, first paragraph, final question on vertex-weighted spiders",
+        "prior_credit": "Bonato and Lidbetter proved the bound for ordinary spider burning, as cited in Section 5. Tianxing Yu later observed that all his counterexamples to the general weighted bound have at least four vertices of degree at least three."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let \\(T\\) be a finite simple tree, meaning a connected acyclic graph. Suppose exactly one vertex of \\(T\\) has degree at least three. Give each vertex \\(v\\) a positive integer transmission delay \\(w(v)\\). Write \\(n=|V(T)|\\) and \\(w_{\\max}=\\max_{v\\in V(T)} w(v)\\).\n\nFor every order for which such a tree exists and every such assignment of delays, does \\(T\\) admit a legal burning schedule that activates all vertices by the end of round\n\\[\n\\left\\lceil\\sqrt{n w_{\\max}}\\right\\rceil?\n\\]\nEquivalently, does \\(b_w(T)\\le \\left\\lceil\\sqrt{n w_{\\max}}\\right\\rceil\\) always hold, where \\(b_w(T)\\) is the earliest legal completion round?",
+          "title": "Vertex-weighted spider burning bound",
+          "value": "A proof gives a legal schedule meeting the exact deadline for every spider and every positive integer delay assignment. A disproof establishes that some spider and delay assignment admits no legal schedule meeting that deadline."
+        },
+        "zh": {
+          "statement": "设 \\(T\\) 是一棵有限简单树，即有限简单连通无环图。假设 \\(T\\) 恰有一个顶点的度至少为三。每个顶点 \\(v\\) 有正整数传播延迟 \\(w(v)\\)。记 \\(n=|V(T)|\\) 和 \\(w_{\\max}=\\max_{v\\in V(T)}w(v)\\)。\n\n对允许这种树存在的每个图阶和每种这样的延迟配置，是否都存在一份合法点火日历，使所有顶点在第\n\\[\n\\left\\lceil\\sqrt{n w_{\\max}}\\right\\rceil\n\\]\n轮结束时均已激活？等价地，若 \\(b_w(T)\\) 是合法点火日历的最早完成轮次，是否总有 \\(b_w(T)\\le\\left\\lceil\\sqrt{n w_{\\max}}\\right\\rceil\\)？",
+          "title": "顶点加权蜘蛛的燃烧上界",
+          "value": "证明目标可回答每棵蜘蛛在任意正整数延迟下均能按时完成。否证目标可确立有一棵蜘蛛及一组正整数延迟，使所有合法点火日历都超过原上界。"
+        }
+      }
+    }
+  }
 }
