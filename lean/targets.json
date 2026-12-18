@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e1d4b9731f582e2b02e2995de956275a056abc9f0665e3c9823188c715b5bdcc",
-      "source": {
-        "revision": "49d68f4f173f62e6805f54e9c82b94d535acd59d",
-        "path": "README.md",
-        "sha256": "55e212eebd0883c92e5ab52ec90e01cbeecfce004481f6a5370faad542108afa",
-        "authors": [
-          "Ali Abdoli Masinan",
-          "Ayda Ataiy",
-          "Hourieh Mehrabiun",
-          "Mohammad Reza Rahmani"
-        ],
-        "locator": "Section 5, first paragraph, final question on vertex-weighted spiders",
-        "prior_credit": "Bonato and Lidbetter proved the bound for ordinary spider burning, as cited in Section 5. Tianxing Yu later observed that all his counterexamples to the general weighted bound have at least four vertices of degree at least three."
-      },
       "reading": {
         "en": {
           "statement": "Let \\(T\\) be a finite simple tree, meaning a connected acyclic graph. Suppose exactly one vertex of \\(T\\) has degree at least three. Give each vertex \\(v\\) a positive integer transmission delay \\(w(v)\\). Write \\(n=|V(T)|\\) and \\(w_{\\max}=\\max_{v\\in V(T)} w(v)\\).\n\nFor every order for which such a tree exists and every such assignment of delays, does \\(T\\) admit a legal burning schedule that activates all vertices by the end of round\n\\[\n\\left\\lceil\\sqrt{n w_{\\max}}\\right\\rceil?\n\\]\nEquivalently, does \\(b_w(T)\\le \\left\\lceil\\sqrt{n w_{\\max}}\\right\\rceil\\) always hold, where \\(b_w(T)\\) is the earliest legal completion round?",
@@ -38,7 +23,46 @@
           "title": "顶点加权蜘蛛的燃烧上界",
           "value": "证明目标可回答每棵蜘蛛在任意正整数延迟下均能按时完成。否证目标可确立有一棵蜘蛛及一组正整数延迟，使所有合法点火日历都超过原上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Round zero has no active vertices. A same-round arrival can coincide with a source selection. A qualifying spider has at least four vertices. Perfect squares are preserved by the ceiling and nonsquares round up.",
+        "correspondence": {
+          "conclusion": "A legal calendar completes by the natural ceiling of the real square root of the vertex count times the greatest transmission delay.",
+          "correspondence": "The legality check uses activation through the previous round. The cumulative rules agree with first activation times in the source, and the existence of a completing calendar expresses the same inequality as the minimum completion round.",
+          "definitions": "SimpleGraph and IsTree express a simple connected acyclic graph. The neighbor-set cardinality gives degree. Calendar, Legal, ActiveBy, and Completes implement the optional sources, cumulative activation, and completion of Definition 2.1.",
+          "hypotheses": "The graph has a finite vertex type, is a tree, and has exactly one vertex of degree at least three. Each delay is a positive natural number.",
+          "reviewer": "site-review-5E3CaoEGK7yXUVS7vVYUMnhgDUKBYsYKDzb1p_7FCVk",
+          "scope": "The target ranges over every admissible order and positive assignment for this family of trees. Section 5 cites Bonato and Lidbetter for the ordinary case and Yu supplies later context for the same question.",
+          "source_statement": "The final sentence of Section 5, S5.p1.1, in arXiv:2612.02839v1 asks whether every vertex-weighted spider meets the stated bound. Yu's S5.p3 cites this question and explains why his constructions leave it open."
+        },
+        "dependencies": "Semantic review of Mathlib's simple graph, finite cardinality, finite supremum, real square root, and natural ceiling operations and the five local definitions in Target.lean.",
+        "domains": "Finite simple undirected trees over arbitrary finite vertex types, positive integer vertex delays, and optional single sources in each round indexed from one.",
+        "evidence": {
+          "audit_sha256": "387a4d355f10344eb3650f8480fd8db31d1831fb1cd4452caae3c4184f89524f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ba88d6631d2549abf641c890b649d8a5b2958ce27f19a921da447f6ee82d4fa0"
+        },
+        "nonvacuity": "The four-vertex star meets the tree and unique-hub premises, and stars of every larger order do as well. Unit delays and mixed positive delays both occur.",
+        "preparer": "site-publication-49d68f4f173f62e6805f54e9c82b94d535acd59d",
+        "reviewer": "site-review-5E3CaoEGK7yXUVS7vVYUMnhgDUKBYsYKDzb1p_7FCVk",
+        "source_sha256": "55e212eebd0883c92e5ab52ec90e01cbeecfce004481f6a5370faad542108afa",
+        "target_digest": "e1d4b9731f582e2b02e2995de956275a056abc9f0665e3c9823188c715b5bdcc"
+      },
+      "source": {
+        "authors": [
+          "Ali Abdoli Masinan",
+          "Ayda Ataiy",
+          "Hourieh Mehrabiun",
+          "Mohammad Reza Rahmani"
+        ],
+        "locator": "Section 5, first paragraph, final question on vertex-weighted spiders",
+        "path": "README.md",
+        "prior_credit": "Bonato and Lidbetter proved the bound for ordinary spider burning, as cited in Section 5. Tianxing Yu later observed that all his counterexamples to the general weighted bound have at least four vertices of degree at least three.",
+        "revision": "49d68f4f173f62e6805f54e9c82b94d535acd59d",
+        "sha256": "55e212eebd0883c92e5ab52ec90e01cbeecfce004481f6a5370faad542108afa"
+      },
+      "state": "ready",
+      "target_digest": "e1d4b9731f582e2b02e2995de956275a056abc9f0665e3c9823188c715b5bdcc"
     }
   }
 }
