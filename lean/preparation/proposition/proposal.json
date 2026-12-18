@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(T\\) be a finite simple tree, meaning a connected acyclic graph.",
+      "id": "finite-simple-tree",
+      "lean_fragment": "∀ (V : Type) [Fintype V], ∀ (T : SimpleGraph V), T.IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose exactly one vertex of \\(T\\) has degree at least three.",
+      "id": "unique-hub",
+      "lean_fragment": "(∃! hub : V, 3 ≤ (T.neighborSet hub).ncard) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give each vertex \\(v\\) a positive integer transmission delay \\(w(v)\\).",
+      "id": "positive-delays",
+      "lean_fragment": "∀ w : V → ℕ, (∀ v, 0 < w v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every order for which such a tree exists and every such assignment of delays,",
+      "id": "all-orders",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V], ∀ (T : SimpleGraph V), T.IsTree →\n    (∃! hub : V, 3 ≤ (T.neighborSet hub).ncard) →\n    ∀ w : V → ℕ, (∀ v, 0 < w v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each round, starting with round \\(1\\), the schedule may select one vertex that is inactive at the start of that round, or leave the round without a source.",
+      "id": "legal-selection",
+      "lean_fragment": "/-- At the start of round `t + 1`, only activation through round `t` counts. -/\ndef YuWeightedBurning.Legal {V : Type*} (G : SimpleGraph V) (w : V → ℕ) (S : YuWeightedBurning.Calendar V) : Prop :=\n  ∀ t v, S t = some v → ¬ YuWeightedBurning.ActiveBy G w S t v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Activation persists, and later arrivals leave the transmission time unchanged.",
+      "id": "activation",
+      "lean_fragment": "inductive YuWeightedBurning.ActiveBy {V : Type*} (G : SimpleGraph V) (w : V → ℕ) (S : YuWeightedBurning.Calendar V) :\n    ℕ → V → Prop\n  | source {t r : ℕ} {v : V} (h : S t = some v) (ht : t + 1 ≤ r) : YuWeightedBurning.ActiveBy G w S r v\n  | transmit {t r : ℕ} {u v : V} (h : YuWeightedBurning.ActiveBy G w S t u) (e : G.Adj u v)\n      (ht : t + w u ≤ r) : YuWeightedBurning.ActiveBy G w S r v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The schedule completes when all vertices are active.",
+      "id": "completion",
+      "lean_fragment": "∀ v, YuWeightedBurning.ActiveBy G w S r v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\(b_w(T)\\le \\left\\lceil\\sqrt{n w_{\\max}}\\right\\rceil\\)",
+      "id": "rounded-deadline",
+      "lean_fragment": "(Nat.ceil (Real.sqrt ((Fintype.card V : ℝ) * (YuWeightedBurning.maximumDelay w : ℝ))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-49d68f4f173f62e6805f54e9c82b94d535acd59d",
+  "reading": {
+    "en": {
+      "contribution": "A proof would establish a legal calendar meeting the proposed deadline for every spider and every positive integer delay assignment. A disproof would identify a spider and delays for which every legal calendar misses that deadline.",
+      "credit": "Ali Abdoli Masinan, Ayda Ataiy, Hourieh Mehrabiun and Mohammad Reza Rahmani posed the question. Bonato and Lidbetter proved the ordinary spider bound. Tianxing Yu later explained why his counterexamples for more general trees leave the spider question open.",
+      "motivation": "A spider is the first branching case beyond paths. The question asks whether the ordinary spider deadline extends to vertex delays after scaling by the largest delay under the square root.",
+      "statement": "Let \\(T\\) be a finite simple tree, meaning a connected acyclic graph. Suppose exactly one vertex of \\(T\\) has degree at least three. Give each vertex \\(v\\) a positive integer transmission delay \\(w(v)\\). Write \\(n=|V(T)|\\) and \\(w_{\\max}=\\max_{v\\in V(T)} w(v)\\).\n\nFor every order for which such a tree exists and every such assignment of delays, does \\(T\\) admit a legal burning schedule that activates all vertices by the end of round\n\\[\n\\left\\lceil\\sqrt{n w_{\\max}}\\right\\rceil?\n\\]\nEquivalently, does \\(b_w(T)\\le \\left\\lceil\\sqrt{n w_{\\max}}\\right\\rceil\\) always hold, where \\(b_w(T)\\) is the earliest legal completion round?",
+      "title": "Vertex-weighted spider burning bound"
+    },
+    "zh": {
+      "contribution": "证明将表明每棵蜘蛛在任意正整数传播延迟下都能按原定轮限完成。否证将给出一棵蜘蛛及一组延迟，使每份合法点火日历都超过该轮限。",
+      "credit": "Ali Abdoli Masinan、Ayda Ataiy、Hourieh Mehrabiun 和 Mohammad Reza Rahmani 提出此问。Bonato 和 Lidbetter 证明了普通蜘蛛的上界。Tianxing Yu 后来说明，他对更一般的树构造的反例并未解决蜘蛛问题。",
+      "motivation": "蜘蛛只有一个分叉顶点，是从路径走向有分叉的树时自然研究的一类图。这个问题考察加入顶点传播延迟后，普通蜘蛛的燃烧上界能否按根号内的最大延迟推广。",
+      "statement": "设 \\(T\\) 是一棵有限简单树，即有限简单连通无环图。假设 \\(T\\) 恰有一个顶点的度至少为三。每个顶点 \\(v\\) 有正整数传播延迟 \\(w(v)\\)。记 \\(n=|V(T)|\\) 和 \\(w_{\\max}=\\max_{v\\in V(T)}w(v)\\)。\n\n对允许这种树存在的每个图阶和每种这样的延迟配置，是否都存在一份合法点火日历，使所有顶点在第\n\\[\n\\left\\lceil\\sqrt{n w_{\\max}}\\right\\rceil\n\\]\n轮结束时均已激活？等价地，若 \\(b_w(T)\\) 是合法点火日历的最早完成轮次，是否总有 \\(b_w(T)\\le\\left\\lceil\\sqrt{n w_{\\max}}\\right\\rceil\\)？",
+      "title": "顶点加权蜘蛛的燃烧上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-184148-25E5-VertexWeightedSpiderBurningBound",
+  "review_scope": {
+    "boundary_cases": "Round zero has no active vertices. A same-round arrival can coincide with a source selection. A qualifying spider has at least four vertices. Perfect squares are preserved by the ceiling and nonsquares round up.",
+    "correspondence": {
+      "conclusion": "A legal calendar completes by the natural ceiling of the real square root of the vertex count times the greatest transmission delay.",
+      "correspondence": "The legality check uses activation through the previous round. The cumulative rules agree with first activation times in the source, and the existence of a completing calendar expresses the same inequality as the minimum completion round.",
+      "definitions": "SimpleGraph and IsTree express a simple connected acyclic graph. The neighbor-set cardinality gives degree. Calendar, Legal, ActiveBy, and Completes implement the optional sources, cumulative activation, and completion of Definition 2.1.",
+      "hypotheses": "The graph has a finite vertex type, is a tree, and has exactly one vertex of degree at least three. Each delay is a positive natural number.",
+      "reviewer": "site-review-5E3CaoEGK7yXUVS7vVYUMnhgDUKBYsYKDzb1p_7FCVk",
+      "scope": "The target ranges over every admissible order and positive assignment for this family of trees. Section 5 cites Bonato and Lidbetter for the ordinary case and Yu supplies later context for the same question.",
+      "source_statement": "The final sentence of Section 5, S5.p1.1, in arXiv:2612.02839v1 asks whether every vertex-weighted spider meets the stated bound. Yu's S5.p3 cites this question and explains why his constructions leave it open."
+    },
+    "dependencies": "Semantic review of Mathlib's simple graph, finite cardinality, finite supremum, real square root, and natural ceiling operations and the five local definitions in Target.lean.",
+    "domains": "Finite simple undirected trees over arbitrary finite vertex types, positive integer vertex delays, and optional single sources in each round indexed from one.",
+    "nonvacuity": "The four-vertex star meets the tree and unique-hub premises, and stars of every larger order do as well. Unit delays and mixed positive delays both occur.",
+    "preparer": "site-publication-49d68f4f173f62e6805f54e9c82b94d535acd59d",
+    "reviewer": "site-review-5E3CaoEGK7yXUVS7vVYUMnhgDUKBYsYKDzb1p_7FCVk",
+    "source_sha256": "55e212eebd0883c92e5ab52ec90e01cbeecfce004481f6a5370faad542108afa",
+    "target_digest": "e1d4b9731f582e2b02e2995de956275a056abc9f0665e3c9823188c715b5bdcc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ali Abdoli Masinan",
+      "Ayda Ataiy",
+      "Hourieh Mehrabiun",
+      "Mohammad Reza Rahmani"
+    ],
+    "locator": "Section 5, first paragraph, final question on vertex-weighted spiders",
+    "path": "README.md",
+    "prior_credit": "Bonato and Lidbetter proved the bound for ordinary spider burning, as cited in Section 5. Tianxing Yu later observed that all his counterexamples to the general weighted bound have at least four vertices of degree at least three.",
+    "revision": "49d68f4f173f62e6805f54e9c82b94d535acd59d",
+    "sha256": "55e212eebd0883c92e5ab52ec90e01cbeecfce004481f6a5370faad542108afa"
+  },
+  "source_digest": "55e212eebd0883c92e5ab52ec90e01cbeecfce004481f6a5370faad542108afa",
+  "sources": {
+    "README.md": {
+      "sha256": "55e212eebd0883c92e5ab52ec90e01cbeecfce004481f6a5370faad542108afa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Real.Sqrt\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Data.Set.Card\n\n/-- Index `t` selects at most one source in round `t + 1`. -/\nabbrev YuWeightedBurning.Calendar (V : Type*) := ℕ → Option V\n\n/-- Activation through a round, with the delay charged at the sending vertex. -/\ninductive YuWeightedBurning.ActiveBy {V : Type*} (G : SimpleGraph V) (w : V → ℕ) (S : YuWeightedBurning.Calendar V) :\n    ℕ → V → Prop\n  | source {t r : ℕ} {v : V} (h : S t = some v) (ht : t + 1 ≤ r) : YuWeightedBurning.ActiveBy G w S r v\n  | transmit {t r : ℕ} {u v : V} (h : YuWeightedBurning.ActiveBy G w S t u) (e : G.Adj u v)\n      (ht : t + w u ≤ r) : YuWeightedBurning.ActiveBy G w S r v\n\n/-- At the start of round `t + 1`, only activation through round `t` counts. -/\ndef YuWeightedBurning.Legal {V : Type*} (G : SimpleGraph V) (w : V → ℕ) (S : YuWeightedBurning.Calendar V) : Prop :=\n  ∀ t v, S t = some v → ¬ YuWeightedBurning.ActiveBy G w S t v\n\ndef YuWeightedBurning.Completes {V : Type*} (G : SimpleGraph V) (w : V → ℕ) (S : YuWeightedBurning.Calendar V) (r : ℕ) :\n    Prop :=\n  ∀ v, YuWeightedBurning.ActiveBy G w S r v\n\ndef YuWeightedBurning.maximumDelay {V : Type*} [Fintype V] (w : V → ℕ) : ℕ :=\n  Finset.univ.sup w\n\n/-- The Section 5 question for trees with exactly one vertex of degree at least three. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V], ∀ (T : SimpleGraph V), T.IsTree →\n    (∃! hub : V, 3 ≤ (T.neighborSet hub).ncard) →\n    ∀ w : V → ℕ, (∀ v, 0 < w v) →\n      ∃ S : YuWeightedBurning.Calendar V,\n        YuWeightedBurning.Legal T w S ∧\n          YuWeightedBurning.Completes T w S\n            (Nat.ceil (Real.sqrt ((Fintype.card V : ℝ) * (YuWeightedBurning.maximumDelay w : ℝ))))\n",
+    "state": "preparing",
+    "target_digest": "e1d4b9731f582e2b02e2995de956275a056abc9f0665e3c9823188c715b5bdcc"
+  },
+  "target_id": "proposition"
+}
